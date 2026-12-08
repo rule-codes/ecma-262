@@ -10,4 +10,4 @@ homepage: "https://rule.codes"
 readme:
   family: E
 embedded-target: ECMA 262
-layer: standards
+class: standard
