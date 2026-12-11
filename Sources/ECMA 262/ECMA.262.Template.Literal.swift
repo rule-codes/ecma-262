@@ -13,16 +13,16 @@ extension ECMA.`262`.Template {
                 pending = units.next()
                 switch unit {
                 case UInt8(ascii: "\\"):
-                    bytes += "\\\\"
+                    bytes += [Byte](utf8: "\\\\")
 
                 case UInt8(ascii: "`"):
-                    bytes += "\\`"
+                    bytes += [Byte](utf8: "\\`")
 
                 case UInt8(ascii: "$") where pending == UInt8(ascii: "{"):
-                    bytes += "\\$"
+                    bytes += [Byte](utf8: "\\$")
 
                 case UInt8(ascii: "\r"):
-                    bytes += "\\r"
+                    bytes += [Byte](utf8: "\\r")
 
                 default:
                     bytes.append(Byte(bitPattern: unit))
