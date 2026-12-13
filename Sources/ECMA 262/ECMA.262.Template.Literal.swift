@@ -38,24 +38,26 @@ extension ECMA.`262`.Template {
             }
             self.characters = String(decoding: bytes, as: UTF8.self)
         }
+    }
+}
 
-        private static func needsEscape(_ text: String) -> Bool {
-            var units = text.utf8.makeIterator()
-            var pending = units.next()
-            while let unit = pending {
-                pending = units.next()
-                switch unit {
-                case UInt8(ascii: "\\"), UInt8(ascii: "`"), UInt8(ascii: "\r"):
-                    return true
+extension ECMA.`262`.Template.Literal {
+    private static func needsEscape(_ text: String) -> Bool {
+        var units = text.utf8.makeIterator()
+        var pending = units.next()
+        while let unit = pending {
+            pending = units.next()
+            switch unit {
+            case UInt8(ascii: "\\"), UInt8(ascii: "`"), UInt8(ascii: "\r"):
+                return true
 
-                case UInt8(ascii: "$") where pending == UInt8(ascii: "{"):
-                    return true
+            case UInt8(ascii: "$") where pending == UInt8(ascii: "{"):
+                return true
 
-                default:
-                    continue
-                }
+            default:
+                continue
             }
-            return false
         }
+        return false
     }
 }
