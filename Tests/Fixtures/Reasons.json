@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/ECMA 262/ECMA.262.Template.Literal.swift ECMA.`262`.Template.Literal.needsEscape result",
+    "digest": "027778c464b9a419",
+    "claim": "unnoticeable",
+    "reason": "The change only costs speed. needsEscape returns false for a text in which its switch found nothing to escape, and Literal.init then keeps the text as it is. Were it true, the loop in Literal.init would run: its cases are the same four as here, so none of them matches either, its default copies each byte, and the decoded string equals the text.",
+    "writer": 9728
+  }
+]
