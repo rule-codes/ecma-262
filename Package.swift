@@ -18,14 +18,14 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ecma", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ecma-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
     ],
     targets: [
         .target(
             name: "ECMA 262",
             dependencies: [
-                .product(name: "ECMA", package: "ecma"),
+                .product(name: "ECMA", package: "ecma-publications"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
